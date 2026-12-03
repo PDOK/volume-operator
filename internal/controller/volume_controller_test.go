@@ -157,8 +157,8 @@ var _ = Describe("Volume Controller", func() {
 	It("skips creating resources when the ReplicaSet and Deployment revisions differ", func() {
 		deployment := newDeployment("dep-revision-mismatch", "2", map[string]string{
 			config.ResourceSuffixAnnotation: "suffix-revision-mismatch",
-			blobPrefixAnnotation:            "blob/prefix",
-			volumePathAnnotation:            "/data",
+			blobPrefixAnnotation:            "blob/prefix", //nolint:goconst
+			volumePathAnnotation:            "/data",       //nolint:goconst
 		})
 		Expect(k8sClient.Create(ctx, deployment)).To(Succeed())
 
@@ -190,7 +190,7 @@ var _ = Describe("Volume Controller", func() {
 
 	It("creates the AVP and PVC when all required annotations are present and revisions match", func() {
 		deployment := newDeployment("dep-happy", "1", map[string]string{
-			config.ResourceSuffixAnnotation: "suffix-happy",
+			config.ResourceSuffixAnnotation: "suffix-happy", //nolint:goconst
 			blobPrefixAnnotation:            "blob/prefix",
 			volumePathAnnotation:            "/data",
 		})
@@ -241,7 +241,7 @@ var _ = Describe("Volume Controller", func() {
 
 	It("cleans up an old ReplicaSet's AVP and PVC once the new ReplicaSet is available", func() {
 		deployment := newDeployment("dep-cleanup", "2", map[string]string{
-			config.ResourceSuffixAnnotation: "suffix-new",
+			config.ResourceSuffixAnnotation: "suffix-new", //nolint:goconst
 			blobPrefixAnnotation:            "blob/prefix",
 			volumePathAnnotation:            "/data",
 		})
@@ -253,7 +253,7 @@ var _ = Describe("Volume Controller", func() {
 		newRs := newReplicaSet("rs-new", deployment, "2", 1, 1, "suffix-new")
 		Expect(k8sClient.Create(ctx, newRs)).To(Succeed())
 
-		oldAvp := &avp.AzureVolumePopulator{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old", Namespace: testNamespace}}
+		oldAvp := &avp.AzureVolumePopulator{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old", Namespace: testNamespace}} //nolint:goconst
 		Expect(k8sClient.Create(ctx, oldAvp)).To(Succeed())
 		oldPvc := &corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old", Namespace: testNamespace}}
 		Expect(k8sClient.Create(ctx, oldPvc)).To(Succeed())
@@ -285,7 +285,7 @@ var _ = Describe("Volume Controller", func() {
 		newRs := newReplicaSet("rs-new-deferred", deployment, "2", 1, 0, "suffix-new-deferred")
 		Expect(k8sClient.Create(ctx, newRs)).To(Succeed())
 
-		oldAvp := &avp.AzureVolumePopulator{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old-deferred", Namespace: testNamespace}}
+		oldAvp := &avp.AzureVolumePopulator{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old-deferred", Namespace: testNamespace}} //nolint:goconst
 		Expect(k8sClient.Create(ctx, oldAvp)).To(Succeed())
 		oldPvc := &corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "suffix-old-deferred", Namespace: testNamespace}}
 		Expect(k8sClient.Create(ctx, oldPvc)).To(Succeed())
@@ -448,7 +448,7 @@ var _ = Describe("Volume Controller", func() {
 	Context("owner references", func() {
 		It("sets an owner reference on the AVP and PVC pointing at the creating ReplicaSet", func() {
 			deployment := newDeployment("dep-owner-ref", "1", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-owner-ref",
+				config.ResourceSuffixAnnotation: "suffix-owner-ref", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -471,7 +471,7 @@ var _ = Describe("Volume Controller", func() {
 
 		It("adds a new ReplicaSet as an additional owner of a reused AVP/PVC, without dropping the previous owner", func() {
 			deployment := newDeployment("dep-shared-owner", "1", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-shared-owner",
+				config.ResourceSuffixAnnotation: "suffix-shared-owner", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -520,7 +520,7 @@ var _ = Describe("Volume Controller", func() {
 				Build()
 
 			deployment := newDeployment("dep-conflict", "1", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-conflict",
+				config.ResourceSuffixAnnotation: "suffix-conflict", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -689,7 +689,7 @@ var _ = Describe("Volume Controller", func() {
 
 		It("provisions new resources and removes the old ones when the resource-suffix changes", func() {
 			deployment := newDeployment("dep-rollout", "2", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-rollout-new",
+				config.ResourceSuffixAnnotation: "suffix-rollout-new", //nolint:goconst
 				blobPrefixAnnotation:            "blob/v2",
 				volumePathAnnotation:            "/data",
 			})
@@ -818,7 +818,7 @@ var _ = Describe("Volume Controller", func() {
 
 		It("keeps the shared resources when a new ReplicaSet reuses the old resource-suffix", func() {
 			deployment := newDeployment("dep-samehash", "2", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-samehash",
+				config.ResourceSuffixAnnotation: "suffix-samehash", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -838,7 +838,7 @@ var _ = Describe("Volume Controller", func() {
 
 		It("keeps the current hash's resources when the current ReplicaSet is scaled to 0 but still reports available pods", func() {
 			deployment := newDeployment("dep-scaledown", "2", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-scaledown",
+				config.ResourceSuffixAnnotation: "suffix-scaledown", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -913,7 +913,7 @@ var _ = Describe("Volume Controller", func() {
 		// test bgt specific case of quick updates
 		It("cleans up the oldest resources when a superseded ReplicaSet that shares the current suffix is reconciled", func() {
 			deployment := newDeployment("dep-trigger-shared", "3", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-shared-b",
+				config.ResourceSuffixAnnotation: "suffix-shared-b", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
@@ -926,7 +926,7 @@ var _ = Describe("Volume Controller", func() {
 			rs3 := newReplicaSet("rs-shared-3", deployment, "3", 1, 1, "suffix-shared-b")
 			Expect(k8sClient.Create(ctx, rs3)).To(Succeed())
 
-			for _, name := range []string{"suffix-shared-a", "suffix-shared-b"} {
+			for _, name := range []string{"suffix-shared-a", "suffix-shared-b"} { //nolint:goconst
 				Expect(k8sClient.Create(ctx, newAVP(name))).To(Succeed())
 				Expect(k8sClient.Create(ctx, newPVC(name))).To(Succeed())
 			}
@@ -946,7 +946,7 @@ var _ = Describe("Volume Controller", func() {
 		// test bgt specific case of quick updates, latest rs not being available when new ones are preparing
 		It("does not provision resources for a superseded revision when its ReplicaSet is reconciled", func() {
 			deployment := newDeployment("dep-trigger-nocreate", "2", map[string]string{
-				config.ResourceSuffixAnnotation: "suffix-nocreate-new",
+				config.ResourceSuffixAnnotation: "suffix-nocreate-new", //nolint:goconst
 				blobPrefixAnnotation:            "blob/prefix",
 				volumePathAnnotation:            "/data",
 			})
